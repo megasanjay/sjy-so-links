@@ -1,6 +1,21 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const umamiHost = "https://umami.sanjaysoundarajan.dev";
+const umamiWebsiteId = "94d622a6-b9bc-480b-bdb5-4d40c78080f7";
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-01-16",
+
+  app: {
+    head: {
+      script: [
+        {
+          defer: true,
+          src: `${umamiHost}/mushroom`,
+          "data-website-id": umamiWebsiteId,
+        },
+      ],
+    },
+  },
 
   css: ["~/assets/css/main.css"],
 
@@ -19,6 +34,14 @@ export default defineNuxtConfig({
   ],
 
   runtimeConfig: {
+    // Server-side click tracking for short-link redirects.
+    // Override with NUXT_UMAMI_HOST / NUXT_UMAMI_WEBSITE_ID / NUXT_UMAMI_ENDPOINT
+    umami: {
+      endpoint: "/api/send",
+      host: umamiHost,
+      websiteId: umamiWebsiteId,
+    },
+
     public: {
       enableSignup: false,
     },

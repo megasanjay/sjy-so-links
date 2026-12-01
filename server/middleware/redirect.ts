@@ -8,6 +8,7 @@ import {
 } from "h3";
 import { useRuntimeConfig } from "nitropack/runtime";
 import prisma from "#server/utils/prisma";
+import { trackUmamiClick } from "#server/utils/umami";
 import { isValidSlug } from "#shared/utils/slug";
 
 const truncate = (value: string | undefined, max: number) =>
@@ -43,11 +44,11 @@ export default defineEventHandler(async (event) => {
     // The app secret (NUXT_APP_SECRET) doubles as the IP-hash salt
     const salt = String(useRuntimeConfig().appSecret ?? "");
 
-    // Awaited so the write finishes before the response is sent: serverless
+    // Awaited so the work finishes before the response is sent: serverless
     // hosts (e.g. Vercel) can freeze the function once it responds, dropping
     // un-awaited work. Errors are still caught so tracking never breaks the
     // redirect.
-    await prisma.click
+    const recordClick = prisma.click
       .create({
         data: {
           country: truncate(
@@ -64,6 +65,11 @@ export default defineEventHandler(async (event) => {
         },
       })
       .catch((error) => console.error("Failed to record click", error));
+
+    await Promise.all([
+      recordClick,
+      trackUmamiClick(event, { ip, slug, url: link.url }),
+    ]);
   }
 
   // 302 (not 301) so browsers don't cache the redirect and every visit is tracked
