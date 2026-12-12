@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "pnpm proxy:links && nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -11,6 +11,7 @@
     "lint:prettier": "prettier --check .",
     "lint": "pnpm lint:js && pnpm lint:prettier",
     "lint:fix": "prettier --write --list-different . && pnpm lint:js --fix",
+    "proxy:links": "tsx scripts/generate-proxy-links.ts",
     "prisma:generate": "prisma generate",
     "prisma:studio": "prisma studio",
     "prisma:db:push": "prisma db push",
@@ -21,6 +22,7 @@
     "prune-branches": "git removed-branches --prune --force"
   },
   "dependencies": {
+    "@vercel/functions": "3.12.2",
     "@vueuse/core": "15.1.0",
     "argon2": "0.45.2",
     "dayjs": "1.11.23",

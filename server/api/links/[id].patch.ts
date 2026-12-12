@@ -6,6 +6,7 @@ import {
   getRouterParam,
 } from "h3";
 import { requireUserSession } from "#imports";
+import { triggerRebuild } from "#server/utils/triggerRebuild";
 import { linkUpdateSchema } from "#server/utils/linkSchema";
 import { checkUrl } from "#server/utils/checkUrl";
 
@@ -38,12 +39,12 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  if (body.data.url !== undefined || body.data.enabled !== undefined) {
-    const current = await prisma.link.findFirst({
-      select: { enabled: true, url: true },
-      where: { id, userId: user.id },
-    });
+  const current = await prisma.link.findFirst({
+    select: { enabled: true, slug: true, url: true },
+    where: { id, userId: user.id },
+  });
 
+  if (body.data.url !== undefined || body.data.enabled !== undefined) {
     const url = body.data.url ?? current?.url;
     const enabled = body.data.enabled ?? current?.enabled;
 
@@ -73,6 +74,13 @@ export default defineEventHandler(async (event) => {
   if (count === 0) {
     throw createError({ statusCode: 404, statusMessage: "Link not found" });
   }
+
+  // Other fields (description, listed) don't affect redirects
+  const redirectChanged = (["enabled", "slug", "url"] as const).some(
+    (key) => body.data[key] !== undefined && body.data[key] !== current?.[key],
+  );
+
+  if (redirectChanged) triggerRebuild();
 
   return { ok: true };
 });

@@ -11,6 +11,7 @@ node_modules
 .data
 dist
 shared/generated
+proxy-links.generated.js
 
 .git
 .github

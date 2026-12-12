@@ -27,6 +27,9 @@ logs
 # Prisma generated files
 shared/generated/*
 
+# Links baked into proxy.ts at build time
+proxy-links.generated.js
+
 # Database 
 postgres-data/*
 redis-data/*

@@ -1,6 +1,7 @@
 import prisma from "#server/utils/prisma";
 import { defineEventHandler, createError, getRouterParam } from "h3";
 import { requireUserSession } from "#imports";
+import { triggerRebuild } from "#server/utils/triggerRebuild";
 
 export default defineEventHandler(async (event) => {
   const { user } = await requireUserSession(event);
@@ -14,6 +15,8 @@ export default defineEventHandler(async (event) => {
   if (count === 0) {
     throw createError({ statusCode: 404, statusMessage: "Link not found" });
   }
+
+  triggerRebuild();
 
   return { ok: true };
 });

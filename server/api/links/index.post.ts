@@ -1,6 +1,7 @@
 import prisma from "#server/utils/prisma";
 import { defineEventHandler, readValidatedBody, createError } from "h3";
 import { requireUserSession } from "#imports";
+import { triggerRebuild } from "#server/utils/triggerRebuild";
 import { linkSchema } from "#server/utils/linkSchema";
 import { checkUrl } from "#server/utils/checkUrl";
 
@@ -39,7 +40,11 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  return await prisma.link.create({
+  const link = await prisma.link.create({
     data: { ...body.data, userId: user.id },
   });
+
+  if (link.enabled) triggerRebuild();
+
+  return link;
 });

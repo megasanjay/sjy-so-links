@@ -1,24 +1,25 @@
-import type { H3Event } from "h3";
-import { getRequestHeader, getRequestURL } from "h3";
 import { useRuntimeConfig } from "nitropack/runtime";
+import type { ClickDetails } from "#server/utils/recordClick";
 
 /**
  * Sends a short-link click to Umami as a custom event. Redirects happen
  * server-side, so the tracker script never runs for them.
  *
  * Never throws, and gives up after a short timeout so a slow or unreachable
- * Umami instance can't hold up the redirect.
+ * Umami instance can't keep the function running.
  */
-export const trackUmamiClick = async (
-  event: H3Event,
-  { ip, slug, url }: { ip?: string; slug: string; url: string },
-) => {
+export const trackUmamiClick = async ({
+  hostname,
+  ip,
+  language,
+  referrer,
+  slug,
+  url,
+  userAgent,
+}: ClickDetails) => {
   const { umami } = useRuntimeConfig();
 
   if (!umami.host || !umami.websiteId) return;
-
-  const { hostname } = getRequestURL(event);
-  const userAgent = getRequestHeader(event, "user-agent");
 
   // Umami drops requests without a user agent
   if (!userAgent) return;
@@ -37,9 +38,9 @@ export const trackUmamiClick = async (
         payload: {
           data: { slug, url },
           hostname,
-          language: getRequestHeader(event, "accept-language")?.split(",")[0],
+          language: language?.split(",")[0],
           name: "link-click",
-          referrer: getRequestHeader(event, "referer") ?? "",
+          referrer: referrer ?? "",
           url: `/${slug}`,
           website: umami.websiteId,
         },
