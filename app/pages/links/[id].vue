@@ -92,13 +92,13 @@ const clickColumns = [
 
     <div class="grid gap-4 py-6 sm:grid-cols-3">
       <UCard>
-        <p class="text-muted text-sm">Total clicks</p>
+        <p class="text-sm text-muted">Total clicks</p>
 
         <p class="text-3xl font-semibold tabular-nums">{{ stats.total }}</p>
       </UCard>
 
       <UCard>
-        <p class="text-muted text-sm">Unique visitors</p>
+        <p class="text-sm text-muted">Unique visitors</p>
 
         <p class="text-3xl font-semibold tabular-nums">
           {{ stats.uniqueVisitors }}
@@ -106,7 +106,7 @@ const clickColumns = [
       </UCard>
 
       <UCard>
-        <p class="text-muted text-sm">Last 30 days</p>
+        <p class="text-sm text-muted">Last 30 days</p>
 
         <p class="text-3xl font-semibold tabular-nums">{{ last30 }}</p>
       </UCard>
@@ -134,7 +134,7 @@ const clickColumns = [
         </div>
       </div>
 
-      <div class="text-muted mt-2 flex justify-between text-xs">
+      <div class="mt-2 flex justify-between text-xs text-muted">
         <span>{{ dayjs(stats.daily[0]?.date).format("MMM D") }}</span>
 
         <span>{{ dayjs(stats.daily.at(-1)?.date).format("MMM D") }}</span>
@@ -159,7 +159,7 @@ const clickColumns = [
           </li>
         </ul>
 
-        <p v-else class="text-muted text-sm">No referrers recorded yet.</p>
+        <p v-else class="text-sm text-muted">No referrers recorded yet.</p>
       </UCard>
 
       <UCard class="lg:col-span-2">
@@ -189,7 +189,7 @@ const clickColumns = [
           </template>
 
           <template #userAgent-cell="{ row }">
-            <span class="text-muted block max-w-64 truncate text-xs">
+            <span class="block max-w-64 truncate text-xs text-muted">
               {{ row.original.userAgent ?? "—" }}
             </span>
           </template>

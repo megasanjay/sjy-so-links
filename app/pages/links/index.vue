@@ -423,14 +423,14 @@ const copyLink = async (link: LinkRow) => {
         <template #slug-cell="{ row }">
           <NuxtLink
             :to="`/links/${row.original.id}`"
-            class="text-primary font-mono hover:underline"
+            class="font-mono text-primary hover:underline"
           >
             /{{ row.original.slug }}
           </NuxtLink>
 
           <p
             v-if="row.original.description"
-            class="text-muted max-w-xs truncate text-xs"
+            class="max-w-xs truncate text-xs text-muted"
           >
             {{ row.original.description }}
           </p>
@@ -441,7 +441,7 @@ const copyLink = async (link: LinkRow) => {
             <UIcon
               v-if="checkingAll && !linkChecks[row.original.id]"
               name="i-lucide-loader-circle"
-              class="text-muted size-4 shrink-0 animate-spin"
+              class="size-4 shrink-0 animate-spin text-muted"
               aria-label="Checking destination"
             />
 
@@ -569,7 +569,7 @@ const copyLink = async (link: LinkRow) => {
               }"
             >
               <template #leading>
-                <p class="text-muted text-sm">{{ SHORT_DOMAIN }}/</p>
+                <p class="text-sm text-muted">{{ SHORT_DOMAIN }}/</p>
               </template>
 
               <template #trailing>

@@ -85,9 +85,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       <div>
         <h1 class="font-mono text-xl font-bold">sjy.so</h1>
 
-        <p class="text-muted text-sm">
+        <p class="text-sm text-muted">
           Already have an account?
-          <NuxtLink to="/login" class="text-primary font-medium">
+          <NuxtLink to="/login" class="font-medium text-primary">
             Log in
           </NuxtLink>
         </p>

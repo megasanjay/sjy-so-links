@@ -36,7 +36,7 @@ useSeoMeta({
       class="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center"
     >
       <div
-        class="bg-primary/10 text-primary mb-6 flex size-16 items-center justify-center rounded-2xl"
+        class="mb-6 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary"
       >
         <UIcon
           :name="isNotFound ? 'i-lucide-unlink' : 'i-lucide-triangle-alert'"
@@ -44,11 +44,11 @@ useSeoMeta({
         />
       </div>
 
-      <p class="text-primary font-mono text-sm font-semibold">
+      <p class="font-mono text-sm font-semibold text-primary">
         {{ error.statusCode }}
       </p>
 
-      <h1 class="text-highlighted mt-2 text-3xl font-bold tracking-tight">
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-highlighted">
         {{
           isNotFound ? "This link doesn't go anywhere" : "Something went wrong"
         }}
@@ -56,18 +56,18 @@ useSeoMeta({
 
       <template v-if="isNotFound">
         <p
-          class="bg-elevated text-default mt-5 max-w-full truncate rounded-lg px-3 py-1.5 font-mono text-sm"
+          class="mt-5 max-w-full truncate rounded-lg bg-elevated px-3 py-1.5 font-mono text-sm text-default"
         >
           {{ requestedPath }}
         </p>
 
-        <p class="text-muted mt-4 max-w-md">
+        <p class="mt-4 max-w-md text-muted">
           The short link may be mistyped, or it has been disabled or removed.
           Double-check the address, or head over to the main site.
         </p>
       </template>
 
-      <p v-else class="text-muted mt-4 max-w-md">
+      <p v-else class="mt-4 max-w-md text-muted">
         {{ error.statusMessage || "An unexpected error occurred." }} Try again
         in a moment.
       </p>

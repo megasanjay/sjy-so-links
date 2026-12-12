@@ -67,9 +67,9 @@ async function onSubmit() {
       <div>
         <h1 class="font-mono text-xl font-bold">sjy.so</h1>
 
-        <p v-if="config.public.enableSignup" class="text-muted text-sm">
+        <p v-if="config.public.enableSignup" class="text-sm text-muted">
           No account?
-          <NuxtLink to="/signup" class="text-primary font-medium">
+          <NuxtLink to="/signup" class="font-medium text-primary">
             Sign up
           </NuxtLink>
         </p>

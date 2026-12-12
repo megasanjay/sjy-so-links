@@ -29,7 +29,6 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "nuxt-auth-utils",
     "dayjs-nuxt",
-    "@nuxt/eslint",
     "nuxt-explicit-imports",
   ],
 
@@ -73,8 +72,6 @@ export default defineNuxtConfig({
       },
     },
   },
-
-  eslint: {},
 
   vite: {
     optimizeDeps: {
